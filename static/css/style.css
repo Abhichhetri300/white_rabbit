@@ -43,6 +43,15 @@ body {
     color: #00ff88;
     font-size: 13px;
 }
+.connection.online {
+    color: #00ff88;
+    background: #00331f;
+}
+
+.connection.offline {
+    color: #ff5555;
+    background: #330000;
+}
 
 /* Main content */
 
@@ -85,11 +94,31 @@ main {
     font-size: 12px;
     letter-spacing: 2px;
 }
-
+#disk-details {
+    color: #81988a;
+    font-size: 12px;
+    margin-top: 10px;
+}
 .stat-card h3 {
     color: #00ff88;
     font-size: 30px;
     margin-top: 15px;
+}
+.progress-bar {
+    width: 100%;
+    height: 8px;
+    background: #26352d;
+    border-radius: 10px;
+    margin-top: 15px;
+    overflow: hidden;
+}
+
+#disk-progress {
+    width: 0%;
+    height: 100%;
+    background: #00ff88;
+    border-radius: 10px;
+    transition: width 0.5s ease;
 }
 
 /* Docker services */

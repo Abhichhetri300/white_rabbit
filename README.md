@@ -85,9 +85,9 @@ uvicorn backend.main:app --reload
 - [x] Set up Python project
 - [x] Create FastAPI backend
 - [x] Create first API endpoint
-- [ ] Build frontend dashboard
-- [ ] Connect frontend with backend
-- [ ] Add more API endpoints
+- [x] Build frontend dashboard
+- [x] Connect frontend with backend
+- [x] Add more API endpoints
 
 ## 👨‍💻 Author
 
