@@ -11,7 +11,7 @@ from fastapi import FastAPI, Body
 import psutil
 import time
 #importing file from docker 
-from docker_monitor import get_containers
+from backend.docker_monitor import get_containers
 
 #cmd to run uvicorn (python -m uvicorn backend.main:app --reload)
 

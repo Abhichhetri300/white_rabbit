@@ -29,12 +29,38 @@ async function getMimoStatus() {
         Math.round((data.disk_used / data.disk_total) * 100) + "%";
 }
 
+async function getDockerContainers() {
+    const response = await fetch("/api/docker");
 
+    // Grab the Docker HTML element
+    const containerArea = document.getElementById("docker-containers");
+
+    if (!response.ok) {
+        containerArea.textContent = "Docker monitoring available on Raspberry Pi";
+        return;
+    }
+
+    const containers = await response.json();
+
+    containerArea.innerHTML = "";
+
+    containers.forEach(container => {
+        const containerElement = document.createElement("p");
+
+        containerElement.textContent =
+            `${container.name} - ${container.status}`;
+
+        containerArea.appendChild(containerElement);
+    });
+}
 //runs the command
 getMimoStatus()
+getDockerContainers()
 
 
-//repeat every 5 seconds 
+//repeat every 5 seconds and 10 seconds
 setInterval(getMimoStatus, 5000);
+setInterval(getDockerContainers, 10000);
+
 
 

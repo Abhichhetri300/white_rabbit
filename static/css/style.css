@@ -140,6 +140,29 @@ footer {
     letter-spacing: 2px;
     margin-top: 50px;
 }
+.docker-section {
+    margin-top: 25px;
+}
+
+.docker-section h2 {
+    margin-bottom: 15px;
+}
+
+#docker-containers {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+}
+
+#docker-containers p {
+    background: #17231f;
+    border: 1px solid #294238;
+    border-radius: 10px;
+    padding: 15px;
+    margin: 0;
+    color: #d9e7df;
+    font-size: 14px;
+}
 
 /* Mobile layout */
 
