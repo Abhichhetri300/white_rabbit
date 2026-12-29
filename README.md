@@ -47,7 +47,7 @@ white_rabit/
 Clone the repository:
 
 ```bash
-git clone YOUR_REPOSITORY_URL
+git clone https://github.com/Abhichhetri300/white_rabbit.git
 ```
 
 Enter the project directory:

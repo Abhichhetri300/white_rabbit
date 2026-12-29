@@ -1,0 +1,21 @@
+/* MIMO - Main Theme */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #080b0a;
+    color: #d8ffe5;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    padding: 30px;
+}
+
+h1 {
+    color: #00ff88;
+    font-size: 32px;
+    letter-spacing: 5px;
+}
