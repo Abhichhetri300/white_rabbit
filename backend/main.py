@@ -21,12 +21,16 @@ def home(request: Request):
         name = "index.html"
         )
 
-@app.get("/api/status")
+@app.get("/api/status")  
 def get_status():
     return {
         "name": "MIMO",
         "status": "online",
-        "version": "0.1"
+        "version": "0.1",
+        "cpu": 35,
+        "ram": 62,
+        "temperature": 48,
+        "uptime": "2 days, 4 hours"
     }
 
 

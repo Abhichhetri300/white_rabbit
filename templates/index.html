@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,8 +7,53 @@
     <title>MIMO | Dashboard</title>
     <link rel="stylesheet" href="/static/css/style.css">
 </head>
+
 <body>
-    <h1 id="mimo-name">MIMO</h1>
-    <p id="mimo-status"> Checking Status....</p>
+    <header class="topbar">
+        <h1>MIMO<span>.</span></h1>
+        <div class="connection">
+            <span id="mimo-status">Checking...</span>
+        </div>
+    </header>
+
+    <main>
+        <section class="welcome">
+            <h2>System Overview</h2>
+            <p>Your personal homelab monitoring centre.</p>
+        </section>
+
+        <section class="stats-grid">
+            <div class="stat-card">
+                <p>CPU USAGE</p>
+                <h3 id="cpu-usage">--%</h3>
+            </div>
+
+            <div class="stat-card">
+                <p>MEMORY</p>
+                <h3 id="ram-usage">--%</h3>
+            </div>
+
+            <div class="stat-card">
+                <p>TEMPERATURE</p>
+                <h3 id="temperature">--°C</h3>
+            </div>
+
+            <div class="stat-card">
+                <p>UPTIME</p>
+                <h3 id="uptime">--</h3>
+            </div>
+        </section>
+
+        <section class="services">
+            <h2>Docker Services</h2>
+            <p>Service monitoring coming soon.</p>
+        </section>
+    </main>
+
+    <footer>
+        MIMO SYSTEM v0.1
+    </footer>
+
+    <script src="/static/js/app.js"></script>
 </body>
 </html>
