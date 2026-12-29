@@ -10,6 +10,8 @@ from fastapi import FastAPI, Body
 #To read system info (windows)
 import psutil
 import time
+#importing file from docker 
+from docker_monitor import get_containers
 
 #cmd to run uvicorn (python -m uvicorn backend.main:app --reload)
 
@@ -66,6 +68,11 @@ def get_status():
         "disk_free": disk_free
     }
 
+
+
+@app.get("/api/docker")
+def docker_status():
+    return get_containers()
 
 @app.post("/api/message")
 def receive_message(message: dict = Body()):
