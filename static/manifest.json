@@ -6,7 +6,19 @@
     "display": "standalone",
     "orientation": "landscape",
     "background_color": "#eeeeee",
-    "theme_color": "#eeeee"
+    "theme_color": "#eeeee",
+
+    "icons": [
+      {
+        "src": "/static/icons/mimo-192.png",
+        "sizes": "192x192",
+        "type": "image/png"
+      },
+    {
+        "src": "/static/icons/mimo-512.png",
+        "sizes": "512x512",
+        "type": "image/png"
+    }    ]
 
 
 }
