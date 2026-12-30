@@ -1,74 +1,124 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>MIMO | Dashboard</title>
+
     <link rel="stylesheet" href="/static/css/style.css">
 </head>
 
 <body>
+
     <header class="topbar">
+
         <h1>MIMO<span>.</span></h1>
+
         <div class="connection">
             <span id="mimo-status">Checking...</span>
         </div>
+
     </header>
 
-    <main>
-        <section class="welcome">
-            <h2>System Overview</h2>
-            <p>Your personal homelab monitoring centre.</p>
+
+    <main class="device-layout">
+
+        <!-- LEFT PANEL: MIMO CHARACTER -->
+
+        <section class="mimo-panel">
+
+            <div class="mimo-face">
+
+                <img
+                    id="mimo-expression"
+                    src="/static/faces/AWAKE.png"
+                    alt="MIMO awake"
+                >
+
+                <p id="mimo-message">
+                    Hello! I'm MIMO.
+                </p>
+
+            </div>
+
         </section>
 
-        <section class="stats-grid">
-            <div class="stat-card">
-                <p>CPU USAGE</p>
-                <h3 id="cpu-usage">--%</h3>
-            </div>
 
-            <div class="stat-card">
-                <p>MEMORY</p>
-                <h3 id="ram-usage">--%</h3>
-            </div>
+        <!-- CENTRE PANEL: SYSTEM MONITORING -->
 
-            <div class="stat-card">
-                <p>TEMPERATURE</p>
-                <h3 id="temperature">--°C</h3>
-            </div>
+        <section class="system-panel">
 
-            <div class="stat-card">
-                <p>UPTIME</p>
-                <h3 id="uptime">--</h3>
-            </div>
+            <h2>SYSTEM STATUS</h2>
 
-            <div class="stat-card">
-                <p>DISK USAGE</p>
-                <h3 id="disk-usage">--%</h3>
-                <p id="disk-details">Loading storage...</p>
+            <div class="stats-grid">
 
-                <div class="progress-bar">
-                    <div id="disk-progress"></div>
+                <div class="stat-card">
+                    <p>CPU USAGE</p>
+                    <h3 id="cpu-usage">--%</h3>
                 </div>
+
+                <div class="stat-card">
+                    <p>MEMORY</p>
+                    <h3 id="ram-usage">--%</h3>
+                </div>
+
+                <div class="stat-card">
+                    <p>TEMPERATURE</p>
+                    <h3 id="temperature">--°C</h3>
+                </div>
+
+                <div class="stat-card">
+                    <p>UPTIME</p>
+                    <h3 id="uptime">--</h3>
+                </div>
+
+                <div class="stat-card disk-card">
+
+                    <p>DISK USAGE</p>
+
+                    <h3 id="disk-usage">--%</h3>
+
+                    <p id="disk-details">
+                        Loading storage...
+                    </p>
+
+                    <div class="progress-bar">
+                        <div id="disk-progress"></div>
+                    </div>
+
+                </div>
+
             </div>
-            </div>
+
         </section>
+
+
+        <!-- RIGHT PANEL: DOCKER SERVICES -->
 
         <section class="docker-section">
-            <h2>Docker Services</h2>
+
+            <h2>HOMELAB SERVICES</h2>
 
             <div id="docker-containers">
-                <p>Loading containers....</p>
+
+                <p>Loading containers...</p>
+
             </div>
+
         </section>
 
     </main>
+
 
     <footer>
         MIMO SYSTEM v0.1
     </footer>
 
+
     <script src="/static/js/app.js"></script>
+
 </body>
 </html>

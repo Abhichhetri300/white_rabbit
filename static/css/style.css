@@ -1,177 +1,450 @@
 
-/* MIMO Dashboard */
+/* =================================
+   MIMO - MONOCHROME DEVICE THEME
+================================= */
+
+/* Global settings */
 
 * {
+    box-sizing: border-box;
     margin: 0;
     padding: 0;
-    box-sizing: border-box;
 }
 
 body {
-    background: #080b0a;
-    color: #d8ffe5;
-    font-family: Arial, sans-serif;
     min-height: 100vh;
-    padding: 25px;
+    padding: 15px;
+    background: #eeeeee;
+    color: #111111;
+    font-family: "Courier New", monospace;
+}
+
+/* Main device layout */
+
+main {
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto;
 }
 
 /* Header */
 
 .topbar {
+    max-width: 420px;
+    margin: 0 auto 20px;
+    padding: 12px 5px;
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    border-bottom: 1px solid #1c3025;
-    padding-bottom: 20px;
+    justify-content: space-between;
+    border-bottom: 2px solid #111111;
 }
 
 .topbar h1 {
-    font-size: 28px;
+    color: #111111;
+    font-size: 25px;
     letter-spacing: 4px;
 }
 
 .topbar h1 span {
-    color: #00ff88;
+    color: #111111;
 }
 
 /* Connection status */
 
 .connection {
-    background: #00331f;
-    padding: 8px 15px;
-    border-radius: 20px;
-    color: #00ff88;
-    font-size: 13px;
+    padding: 6px 12px;
+    background: #ffffff;
+    color: #111111;
+    border: 1px solid #111111;
+    border-radius: 3px;
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
 }
+
 .connection.online {
-    color: #00ff88;
-    background: #00331f;
+    background: #ffffff;
+    color: #111111;
+    border-color: #111111;
 }
 
 .connection.offline {
-    color: #ff5555;
-    background: #330000;
+    background: #111111;
+    color: #ffffff;
+    border-color: #111111;
 }
 
-/* Main content */
-
-main {
-    max-width: 1100px;
-    margin: 40px auto;
-}
+/* Welcome section */
 
 .welcome {
-    margin-bottom: 30px;
+    margin-bottom: 15px;
 }
 
-.welcome h2,
-.services h2 {
-    margin-bottom: 10px;
+.welcome h2 {
+    font-size: 16px;
+    margin-bottom: 5px;
 }
 
-.welcome p,
-.services p {
-    color: #81988a;
+.welcome p {
+    font-size: 12px;
+    color: #555555;
 }
 
-/* Statistics cards */
+/* MIMO character */
+
+.mimo-face {
+    width: 100%;
+    margin: 20px auto;
+    padding: 25px 15px;
+    background: #ffffff;
+    border: 2px solid #111111;
+    border-radius: 4px;
+    text-align: center;
+}
+
+#mimo-expression {
+    width: 150px;
+    height: auto;
+    object-fit: contain;
+    image-rendering: pixelated;
+    margin-bottom: 15px;
+    transition: opacity 0.3s ease-in-out;
+}
+
+#mimo-message {
+    color: #111111;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+/* System statistics */
 
 .stats-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 15px;
+    gap: 10px;
 }
 
 .stat-card {
-    background: #111a15;
-    border: 1px solid #1c3025;
-    border-radius: 12px;
-    padding: 22px;
+    padding: 15px;
+    background: #ffffff;
+    border: 1px solid #111111;
+    border-radius: 3px;
 }
 
 .stat-card p {
-    color: #81988a;
-    font-size: 12px;
+    margin-bottom: 8px;
+    color: #444444;
+    font-size: 10px;
     letter-spacing: 2px;
 }
-#disk-details {
-    color: #81988a;
-    font-size: 12px;
-    margin-top: 10px;
-}
+
 .stat-card h3 {
-    color: #00ff88;
-    font-size: 30px;
-    margin-top: 15px;
+    color: #111111;
+    font-size: 22px;
+    font-weight: bold;
 }
+
+/* Disk storage */
+
 .progress-bar {
     width: 100%;
-    height: 8px;
-    background: #26352d;
-    border-radius: 10px;
-    margin-top: 15px;
-    overflow: hidden;
+    height: 7px;
+    margin-top: 10px;
+    background: #dddddd;
+    border: 1px solid #111111;
 }
 
 #disk-progress {
     width: 0%;
     height: 100%;
-    background: #00ff88;
-    border-radius: 10px;
+    background: #111111;
     transition: width 0.5s ease;
 }
 
 /* Docker services */
 
-.services {
-    background: #111a15;
-    border: 1px solid #1c3025;
-    border-radius: 12px;
-    padding: 22px;
-    margin-top: 25px;
+.docker-section {
+    margin-top: 20px;
+}
+
+.docker-section h2 {
+    margin-bottom: 12px;
+    font-size: 16px;
+}
+
+#docker-containers {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+}
+
+#docker-containers p {
+    padding: 10px;
+    background: #ffffff;
+    border: 1px solid #111111;
+    border-radius: 3px;
+    color: #111111;
+    font-size: 11px;
+    overflow-wrap: anywhere;
 }
 
 /* Footer */
 
 footer {
+    max-width: 420px;
+    margin: 25px auto 10px;
+    padding: 12px;
+    border-top: 1px solid #111111;
     text-align: center;
-    color: #52665a;
-    font-size: 11px;
+    color: #555555;
+    font-size: 10px;
     letter-spacing: 2px;
-    margin-top: 50px;
-}
-.docker-section {
-    margin-top: 25px;
 }
 
-.docker-section h2 {
-    margin-bottom: 15px;
-}
-
-#docker-containers {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-    gap: 12px;
-}
-
-#docker-containers p {
-    background: #17231f;
-    border: 1px solid #294238;
-    border-radius: 10px;
-    padding: 15px;
-    margin: 0;
-    color: #d9e7df;
-    font-size: 14px;
-}
-
-/* Mobile layout */
+/* =================================
+   MOBILE DEVICE LAYOUT
+================================= */
 
 @media (max-width: 600px) {
+
     body {
-        padding: 15px;
+        min-height: 100dvh;
+        padding: 10px;
+        background: #eeeeee;
+    }
+
+    .topbar {
+        margin-bottom: 15px;
+    }
+
+    .mimo-face {
+        margin: 15px auto;
+        padding: 20px 10px;
+    }
+
+    #mimo-expression {
+        width: 190px;
     }
 
     .stats-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+    }
+
+    .stat-card {
+        padding: 12px;
+    }
+
+    .stat-card h3 {
+        font-size: 19px;
+    }
+
+    #docker-containers {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    footer {
+        margin-top: 20px;
+    }
+}
+/* MIMO Landscape Device Layout */
+
+@media (max-width: 600px) and (orientation: landscape) {
+
+    body {
+        padding: 8px 15px;
+    }
+
+    .topbar {
+        max-width: 100%;
+        margin-bottom: 10px;
+    }
+
+    main {
+        max-width: 100%;
+    }
+
+    .mimo-face {
+        max-width: 100%;
+        margin: 10px auto;
+        padding: 12px;
+    }
+
+    #mimo-expression {
+        width: 110px;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+    }
+
+    .stat-card {
+        padding: 10px;
+    }
+
+    .stat-card h3 {
+        font-size: 17px;
+    }
+
+    .docker-section {
+        margin-top: 12px;
+    }
+
+    #docker-containers {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    footer {
+        margin-top: 12px;
+    }
+}
+
+/* =================================
+   MIMO THREE-PANEL LANDSCAPE DESIGN
+================================= */
+
+.device-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr 1fr;
+    gap: 15px;
+    max-width: 1200px;
+    margin: 20px auto;
+    align-items: stretch;
+}
+
+/* Panel styling */
+
+.mimo-panel,
+.system-panel,
+.docker-section {
+    background: #ffffff;
+    border: 2px solid #111111;
+    padding: 15px;
+    border-radius: 4px;
+    min-width: 0;
+}
+
+.system-panel h2,
+.docker-section h2 {
+    font-size: 13px;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+    border-bottom: 1px solid #111111;
+    padding-bottom: 10px;
+}
+
+/* Character panel */
+
+.mimo-panel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mimo-face {
+    width: 100%;
+    margin: 0;
+    border: none;
+    padding: 10px;
+}
+
+#mimo-expression {
+    width: 180px;
+    max-width: 100%;
+}
+
+/* System panel */
+
+.system-panel .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.system-panel .stat-card {
+    padding: 12px;
+}
+
+.system-panel .stat-card h3 {
+    font-size: 20px;
+}
+
+.disk-card {
+    grid-column: span 2;
+}
+
+/* Docker panel */
+
+.docker-section {
+    margin-top: 0;
+}
+
+#docker-containers {
+    grid-template-columns: 1fr;
+}
+
+#docker-containers p {
+    padding: 12px;
+    font-size: 12px;
+}
+
+/* Landscape phone screen */
+
+
+@media (max-width: 1200px) and (orientation: landscape) {
+
+    body {
+        padding: 4px;
+        min-height: 100dvh;
+    }
+
+    .topbar {
+        margin-bottom: 4px;
+        padding: 3px;
+
+    }
+
+    .device-layout {
+        margin: 4px auto;
+        gap: 6px;
+        min-height: calc(100dvh - 100px);
+    }
+
+    .mimo-panel,
+    .system-panel,
+    .docker-section {
+        padding: 7px;
+    }
+
+    .system-panel h2,
+    .docker-section h2 {
+        font-size: 10px;
+        margin-bottom: 8px;
+        padding-bottom: 6px;
+    }
+
+    #mimo-expression {
+        width: 100px;
+    }
+
+    .system-panel .stats-grid {
+        gap: 5px;
+    }
+
+    .system-panel .stat-card {
+        padding: 5px;
+    }
+
+    .system-panel .stat-card h3 {
+        font-size: 14px;
+    }
+
+    .system-panel .stat-card p {
+        font-size: 8px;
+    }
+
+    #docker-containers p {
+        padding: 5px;
+        font-size: 9px;
     }
 }

@@ -5,7 +5,7 @@ async function getMimoStatus() {
     //To grab the name and version variable and changing it according to the value of backend server//
    /* document.getElementById("mimo-name").textContent = data.name;
     document.getElementById("mimo-version").textContent = data.version; */
-    console.log("Disk data:", data.disk_used, data.disk_total);
+    
     //creating a variable with const. To different value online and offline// 
     const statusElement = document.getElementById("mimo-status");
 
@@ -53,14 +53,57 @@ async function getDockerContainers() {
         containerArea.appendChild(containerElement);
     });
 }
+
+// MIMO expressions
+const mimoExpressions = [
+    {
+        face: "AWAKE.png",
+        message: "Hello! I'm MIMO."
+    },
+    {
+        face: "HAPPY.png",
+        message: "Everything looks good!"
+    },
+    {
+        face: "BORED.png",
+        message: "Nothing interesting happening..."
+    }
+];
+
+let currentExpression = 0;
+
+function changeMimoExpression() {
+    console.log("Mimo expression changed!")
+    const expression = mimoExpressions[currentExpression];
+
+    const faceElement = document.getElementById("mimo-expression");
+
+        faceElement.style.opacity = 0;
+
+        setTimeout(() => {
+            faceElement.src = "/static/faces/" + expression.face;
+            faceElement.style.opacity = 1;
+        }, 300);
+
+    document.getElementById("mimo-message").textContent =
+        expression.message;
+
+    currentExpression++;
+
+    if (currentExpression >= mimoExpressions.length) {
+        currentExpression = 0;
+    }
+}
+
 //runs the command
-getMimoStatus()
-getDockerContainers()
+getMimoStatus();
+getDockerContainers();
+changeMimoExpression();
 
 
 //repeat every 5 seconds and 10 seconds
 setInterval(getMimoStatus, 5000);
 setInterval(getDockerContainers, 10000);
-
+setInterval(changeMimoExpression, 5000);
 
 
